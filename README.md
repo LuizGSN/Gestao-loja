@@ -302,7 +302,7 @@ Status do pipeline: ![CI/CD](https://github.com/LuizGSN/Gestao-loja/actions/work
 
 ## 📝 Licença
 
-Este projeto está sob a licença MIT. Veja o arquivo `LICENSE` para detalhes.
+Este projeto está sob a licença MIT. Veja o arquivo [LICENSE](LICENSE) para detalhes.
 
 ---
 
