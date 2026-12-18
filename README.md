@@ -1,18 +1,10 @@
-# 🏪 GESTAO-LOJA
+# Gestao-loja — Controle de estoque e vendas
 
-![Python](https://img.shields.io/badge/Python-3.10%2B-blue?logo=python)
-![FastAPI](https://img.shields.io/badge/FastAPI-0.115%2B-009688?logo=fastapi)
-![MySQL](https://img.shields.io/badge/MySQL-8.0%2B-orange?logo=mysql)
-![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?logo=docker)
-![Tests](https://github.com/LuizGSN/Gestao-loja/actions/workflows/ci-cd.yml/badge.svg)
-![Coverage](https://img.shields.io/badge/Coverage-70%25-yellowgreen)
-![License](https://img.shields.io/badge/License-MIT-green)
+![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python) ![FastAPI](https://img.shields.io/badge/FastAPI-0.115%2B-009688?style=for-the-badge&logo=fastapi) ![MySQL](https://img.shields.io/badge/MySQL-8.0%2B-4479A1?style=for-the-badge&logo=mysql) ![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?style=for-the-badge&logo=docker) ![Tests](https://github.com/LuizGSN/Gestao-loja/actions/workflows/ci-cd.yml/badge.svg?style=for-the-badge)
 
-> Sistema completo de gerenciamento de produtos e vendas com **API REST** e **CLI**, banco MySQL, testes automatizados e deploy com Docker.
+Sistema completo de gerenciamento de produtos e vendas — controle de estoque com **API REST** e **CLI**, banco MySQL, testes automatizados e deploy com Docker.
 
----
-
-## ✨ FUNCIONALIDADES
+## ✨ Funcionalidades
 
 ### 📦 Produtos
 - ✅ CRUD completo via API e CLI
@@ -31,7 +23,7 @@
 - ✅ Resumo com total de vendas e itens vendidos
 - ✅ Filtro por data inicial e final
 
-### 🔒 Segurança & Qualidade
+### 🔒 Segurança e qualidade
 - ✅ Prepared statements (SQL Injection protection)
 - ✅ Logging completo de auditoria
 - ✅ Testes unitários e de integração
@@ -40,18 +32,20 @@
 
 ---
 
-## 🛠️ TECNOLOGIAS
+## 🛠️ Tecnologias
 
 | Backend | API | Banco de Dados | DevOps |
 |---------|-----|----------------|--------|
-| ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python) | ![FastAPI](https://img.shields.io/badge/FastAPI-REST-009688?logo=fastapi) | ![MySQL](https://img.shields.io/badge/MySQL-8.0%2B-4479A1?logo=mysql) | ![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker) |
+| Python 3.10+ | FastAPI | MySQL 8.0+ | Docker Compose |
 | POO | Swagger/OpenAPI | Transações ACID | GitHub Actions |
 | Pydantic | Validações automáticas | Prepared Statements | pytest + coverage |
 | Logging | Documentação automática | Foreign Keys | CI/CD Pipeline |
 
 ---
 
-## 📋 PRÉ-REQUISITOS
+## 🚀 Como rodar
+
+### Pré-requisitos
 
 **Para rodar localmente:**
 - Python 3.10+
@@ -64,22 +58,20 @@
 
 ---
 
-## 🚀 INSTALAÇÃO & EXECUÇÃO
+### Opção 1: execução local (CLI)
 
-### 🎯 OPÇÃO 1: Execução Local (CLI)
-
-#### 1. CLONE O REPOSITÓRIO
+#### 1. Clone o repositório
 ```bash
 git clone https://github.com/LuizGSN/Gestao-loja.git
 cd Gestao-loja
 ```
 
-#### 2. INSTALE AS DEPENDÊNCIAS
+#### 2. Instale as dependências
 ```bash
 pip install -r requirements.txt
 ```
 
-#### 3. CRIE O BANCO DE DADOS
+#### 3. Crie o banco de dados
 ```bash
 mysql -u root -p < projeto_crud.sql
 ```
@@ -91,7 +83,7 @@ USE loja;
 -- O script completo está em projeto_crud.sql
 ```
 
-#### 4. CONFIGURE AS VARIÁVEIS DE AMBIENTE
+#### 4. Configure as variáveis de ambiente
 ```bash
 # Windows
 copy .env.example .env
@@ -108,14 +100,14 @@ DB_PASSWORD=sua_senha_aqui
 DB_DATABASE=loja
 ```
 
-#### 5. EXECUTE O SISTEMA (MODO CLI)
+#### 5. Execute o sistema (modo cli)
 ```bash
 python main.py
 ```
 
 ---
 
-### 🌐 OPÇÃO 2: API REST (Recomendado)
+### Opção 2: API REST (recomendado)
 
 Após configurar o banco de dados (passos 1-4 acima):
 
@@ -156,15 +148,15 @@ curl -X POST http://localhost:8000/api/v1/vendas/ \
 
 ---
 
-### 🐳 OPÇÃO 3: Docker (Mais fácil)
+### Opção 3: Docker (mais fácil)
 
-#### 1. CLONE O REPOSITÓRIO
+#### 1. Clone o repositório
 ```bash
 git clone https://github.com/LuizGSN/Gestao-loja.git
 cd Gestao-loja
 ```
 
-#### 2. SUBA OS CONTAINERS
+#### 2. Suba os containers
 ```bash
 docker-compose up -d
 ```
@@ -174,20 +166,19 @@ Isso irá:
 - ✅ Criar container da API REST
 - ✅ Criar container phpMyAdmin (opcional)
 
-#### 3. ACESSE OS SERVIÇOS
+#### 3. Acesse os serviços
 - **🌐 API REST:** http://localhost:8000/docs
 - **📊 phpMyAdmin:** http://localhost:8080
   - Usuário: `root`
   - Senha: `rootpassword`
 
-#### 4. PARE OS CONTAINERS
+#### 4. Pare os containers
 ```bash
 docker-compose down
 ```
 
 ---
-
-## 📁 ESTRUTURA DO PROJETO
+## 📁 Estrutura do projeto
 
 ```
 Gestao-loja/
@@ -222,51 +213,7 @@ Gestao-loja/
 
 ---
 
-## 🔒 SEGURANÇA
-
-- ✅ **Prepared statements** com placeholders (`%s`) em todas as queries
-- ✅ **Credenciais** em arquivo `.env` (não versionado)
-- ✅ **Validação** de todos os inputs do usuário
-- ✅ **Transações atômicas** com commit/rollback
-- ✅ **Logging** de todas as operações em `sistema.log`
-- ✅ **Pydantic** para validação automática de schemas na API
-
----
-
-## 🧪 TESTES
-
-### Rodar todos os testes
-```bash
-pytest tests/ -v
-```
-
-### Rodar testes com coverage
-```bash
-pytest tests/ -v --cov=. --cov-report=html
-```
-
-O relatório de coverage estará em `htmlcov/index.html`.
-
-### Rodar apenas testes da API
-```bash
-pytest tests/test_api.py -v
-```
-
----
-
-## 🎯 BOAS PRÁTICAS
-
-- **POO** — Classes `SistemaLoja` e `DatabaseManager` com responsabilidades bem definidas
-- **DRY** — Código reutilizável com métodos específicos por operação
-- **Separação de responsabilidades** — Módulos lógicos separados (db, validação, utils, API)
-- **Tratamento de erros** — try/except em todas as operações críticas
-- **Type hints** — Documentação de tipos em funções críticas
-- **Testes automatizados** — Cobertura de validadores, utils e endpoints da API
-- **CI/CD** — Pipeline automático com GitHub Actions
-
----
-
-## 📊 ENDPOINTS DA API
+## 🔌 API
 
 ### Produtos
 | Método | Endpoint | Descrição |
@@ -296,7 +243,51 @@ pytest tests/test_api.py -v
 
 ---
 
-## 🚀 CI/CD PIPELINE
+## 🧪 Testes
+
+### Rodar todos os testes
+```bash
+pytest tests/ -v
+```
+
+### Rodar testes com coverage
+```bash
+pytest tests/ -v --cov=. --cov-report=html
+```
+
+O relatório de coverage estará em `htmlcov/index.html`.
+
+### Rodar apenas testes da API
+```bash
+pytest tests/test_api.py -v
+```
+
+---
+
+## 🔒 Segurança
+
+- ✅ **Prepared statements** com placeholders (`%s`) em todas as queries
+- ✅ **Credenciais** em arquivo `.env` (não versionado)
+- ✅ **Validação** de todos os inputs do usuário
+- ✅ **Transações atômicas** com commit/rollback
+- ✅ **Logging** de todas as operações em `sistema.log`
+- ✅ **Pydantic** para validação automática de schemas na API
+
+---
+
+## 🎯 Boas práticas
+
+- **POO** — Classes `SistemaLoja` e `DatabaseManager` com responsabilidades bem definidas
+- **DRY** — Código reutilizável com métodos específicos por operação
+- **Separação de responsabilidades** — Módulos lógicos separados (db, validação, utils, API)
+- **Tratamento de erros** — try/except em todas as operações críticas
+- **Type hints** — Documentação de tipos em funções críticas
+- **Testes automatizados** — Cobertura de validadores, utils e endpoints da API
+- **CI/CD** — Pipeline automático com GitHub Actions
+
+---
+
+## 🚀 CI/CD
 
 O projeto possui pipeline automático que executa:
 
@@ -309,20 +300,16 @@ Status do pipeline: ![CI/CD](https://github.com/LuizGSN/Gestao-loja/actions/work
 
 ---
 
-## 📝 LICENÇA
+## 📝 Licença
 
 Este projeto está sob a licença MIT. Veja o arquivo `LICENSE` para detalhes.
 
 ---
 
-## 👨‍💻 AUTOR
+## 👨‍💻 Autor
 
-**Luiz Gonzaga**  
-Estudante de Análise e Desenvolvimento de Sistemas
+Desenvolvido por **LuizGSN** — Suporte Técnico & Desenvolvimento Full Stack.
 
-[![GitHub](https://img.shields.io/badge/GitHub-Profile-181717?logo=github)](https://github.com/LuizGSN)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Profile-0A66C2?logo=linkedin)](https://linkedin.com/in/luizgonzaga)
-
----
+[Portfólio](https://portfolio-luizgsn.vercel.app) · [GitHub](https://github.com/LuizGSN) · [LinkedIn](https://www.linkedin.com/in/luizgsn/)
 
 *⭐ Se este projeto te ajudou, considere dar uma estrela no GitHub!*
