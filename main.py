@@ -617,21 +617,17 @@ def criar_app_api():
     
     app = FastAPI(
         title="🏪 Gestão Loja API",
-        description="""
-        API REST para sistema de gerenciamento de produtos e vendas.
-        
-        ## Funcionalidades
-        
-        * **Produtos** - CRUD completo com busca avançada por nome e faixa de preço
-        * **Vendas** - Registro com controle automático de estoque
-        * **Relatórios** - Relatório de vendas por período com resumo
-        
-        ## Segurança
-        
-        * Prepared statements contra SQL Injection
-        * Transações atômicas para consistência de dados
-        * Validações robustas em todas as entradas
-        """,
+        description=(
+            "API REST para sistema de gerenciamento de produtos e vendas.\n\n"
+            "## Funcionalidades\n\n"
+            "* **Produtos** - CRUD completo com busca avançada por nome e faixa de preço\n"
+            "* **Vendas** - Registro com controle automático de estoque\n"
+            "* **Relatórios** - Relatório de vendas por período com resumo\n\n"
+            "## Segurança\n\n"
+            "* Prepared statements contra SQL Injection\n"
+            "* Transações atômicas para consistência de dados\n"
+            "* Validações robustas em todas as entradas"
+        ),
         version="2.0.0",
         docs_url="/docs",
         redoc_url="/redoc",

@@ -4,6 +4,8 @@
 
 Sistema completo de gerenciamento de produtos e vendas — controle de estoque com **API REST** e **CLI**, banco MySQL, testes automatizados e deploy com Docker.
 
+![Documentação Swagger da API do Gestao-loja](docs/images/gestao-loja.png)
+
 ## ✨ Funcionalidades
 
 ### 📦 Produtos
